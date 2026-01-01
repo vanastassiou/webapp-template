@@ -1,0 +1,68 @@
+{
+  "$id": "materials.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Materials Schema",
+  "description": "Schema for materials/ingredients database (domain-customizable)",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "type", "description"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Display name of the material"
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Material category (domain-specific, e.g., oil, pigment, aromatic)"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Brief description of the material"
+      },
+      "details": {
+        "type": "object",
+        "description": "Domain-specific material properties",
+        "properties": {
+          "usage": {
+            "$ref": "common-definitions.schema.json#/definitions/usage"
+          },
+          "sourcing": {
+            "$ref": "common-definitions.schema.json#/definitions/sourcing"
+          },
+          "density": {
+            "type": "number",
+            "description": "Density in g/mL (if applicable)"
+          }
+        },
+        "additionalProperties": true
+      },
+      "dietary": {
+        "$ref": "common-definitions.schema.json#/definitions/dietary"
+      },
+      "ethicalConcerns": {
+        "$ref": "common-definitions.schema.json#/definitions/ethicalConcerns"
+      },
+      "safety": {
+        "$ref": "common-definitions.schema.json#/definitions/safety"
+      },
+      "references": {
+        "$ref": "common-definitions.schema.json#/definitions/references"
+      },
+      "substitutes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "IDs of materials that can substitute for this one"
+      },
+      "complementary": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "IDs of materials that work well with this one"
+      }
+    }
+  }
+}

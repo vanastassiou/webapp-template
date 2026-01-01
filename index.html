@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Template - Color Mixing Demo</title>
+    <meta name="description" content="A precision recipe calculator template for hobbyist formulation">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="js/vendor/ajv.min.js" as="script">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <header class="app-header">
+            <h1>Color Mixing Calculator</h1>
+            <p>Demo of the Recipe Template - mix colors and see the results</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Recipe Builder Section -->
+            <section class="section recipe-section">
+                <header class="section-header">
+                    <h2>Recipe</h2>
+                    <button type="button" class="btn btn-secondary btn-sm" id="clear-recipe-btn">
+                        Clear All
+                    </button>
+                </header>
+
+                <!-- Material Selector -->
+                <div class="form-group">
+                    <label for="material-selector">Add a color:</label>
+                    <select id="material-selector">
+                        <option value="">Select a color...</option>
+                    </select>
+                </div>
+
+                <!-- Recipe List -->
+                <div id="recipe-list" class="recipe-list">
+                    <p class="empty-message">Add colors to start mixing</p>
+                </div>
+
+                <!-- Total -->
+                <div class="recipe-total-row">
+                    <span>Total:</span>
+                    <span id="recipe-total">0.0</span>%
+                </div>
+            </section>
+
+            <!-- Properties Section -->
+            <section class="section properties-section">
+                <header class="section-header">
+                    <h2>Properties</h2>
+                </header>
+
+                <div id="properties-panel">
+                    <p class="empty-message">Add colors to see properties</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Final Recipe Section -->
+        <section class="section" style="margin-top: var(--space-xl);">
+            <header class="section-header">
+                <h2>Final Recipe</h2>
+                <div>
+                    <label for="total-weight-input">Total amount:</label>
+                    <input type="number" id="total-weight-input" value="100" min="1" step="1" style="width: 80px;">
+                    <span>parts</span>
+                </div>
+            </header>
+
+            <div id="final-recipe">
+                <p class="empty-message">Add colors to generate a recipe</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Info Panel (created dynamically by JS) -->
+
+    <!-- Scripts -->
+    <script src="js/vendor/ajv.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+    <!-- Event handlers for buttons -->
+    <script type="module">
+        import { clearRecipe, state } from './js/state/state.js';
+        import { renderFinalRecipe } from './js/ui/finalRecipe.js';
+        import { $ } from './js/ui/helpers.js';
+
+        // Clear recipe button
+        document.getElementById('clear-recipe-btn')?.addEventListener('click', () => {
+            clearRecipe();
+        });
+
+        // Total weight input
+        const totalWeightInput = document.getElementById('total-weight-input');
+        totalWeightInput?.addEventListener('change', () => {
+            const totalWeight = parseFloat(totalWeightInput.value) || 100;
+            renderFinalRecipe({ totalWeight });
+        });
+
+        // Re-render final recipe on recipe changes
+        state.subscribe('recipe', () => {
+            const totalWeight = parseFloat(totalWeightInput?.value) || 100;
+            renderFinalRecipe({ totalWeight });
+        });
+    </script>
+</body>
+</html>

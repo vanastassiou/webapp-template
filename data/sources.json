@@ -1,0 +1,20 @@
+{
+  "wikipedia": {
+    "name": "Wikipedia",
+    "description": "Free online encyclopedia with broad coverage of scientific and technical topics.",
+    "baseUrl": "https://en.wikipedia.org",
+    "publisher": "Wikimedia Foundation",
+    "fundedBy": "Donations",
+    "accessModel": "open",
+    "peerReviewed": false
+  },
+  "pubchem": {
+    "name": "PubChem",
+    "description": "Open chemistry database with compound, substance, and bioassay data.",
+    "baseUrl": "https://pubchem.ncbi.nlm.nih.gov",
+    "publisher": "National Center for Biotechnology Information (NCBI)",
+    "fundedBy": "US National Institutes of Health (NIH)",
+    "accessModel": "open",
+    "peerReviewed": true
+  }
+}

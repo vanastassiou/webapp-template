@@ -1,0 +1,46 @@
+{
+  "$id": "sources.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sources Database Schema",
+  "description": "Schema for academic and primary reference sources",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "description", "publisher"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Full name of the source (include acronym if applicable)"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Brief description of the source's scope and purpose"
+      },
+      "baseUrl": {
+        "type": ["string", "null"],
+        "description": "Base URL for the source (null for print-only sources)"
+      },
+      "publisher": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Publishing organization or entity"
+      },
+      "fundedBy": {
+        "type": "string",
+        "description": "Funding source or financial model for transparency"
+      },
+      "accessModel": {
+        "type": "string",
+        "enum": ["open", "subscription", "purchase", "mixed"],
+        "description": "How the source content is accessed"
+      },
+      "peerReviewed": {
+        "type": "boolean",
+        "description": "Whether the source is peer-reviewed"
+      }
+    }
+  }
+}

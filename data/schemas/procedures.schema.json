@@ -1,0 +1,156 @@
+{
+  "$id": "procedures.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Procedures Schema",
+  "description": "Schema for step-by-step technique documentation",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "category", "summary", "steps"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Display name of the procedure"
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Procedure category (e.g., preparation, processing, finishing)"
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Brief description of the procedure's purpose"
+      },
+      "domain": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Where this procedure applies"
+      },
+      "difficulty": {
+        "type": "string",
+        "enum": ["beginner", "intermediate", "advanced"],
+        "description": "Skill level required"
+      },
+      "timeEstimate": {
+        "type": "string",
+        "description": "Approximate time to complete (e.g., '30 min', '2-3 hours')"
+      },
+      "equipment": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Required equipment and tools"
+      },
+      "safetyNotes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Safety warnings and precautions"
+      },
+      "steps": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["step", "action"],
+          "properties": {
+            "step": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Step number"
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What to do (imperative form)"
+            },
+            "details": {
+              "type": "string",
+              "description": "How to do it (extended explanation)"
+            },
+            "timing": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "duration": {
+                  "type": "string",
+                  "description": "Time for this step (e.g., '5 min', '2 hours')"
+                },
+                "temperature": {
+                  "type": "string",
+                  "description": "Required temperature (e.g., '70°C', '160°F')"
+                },
+                "waitUntil": {
+                  "type": "string",
+                  "description": "Condition to wait for (e.g., 'mixture thickens')"
+                }
+              }
+            },
+            "checkpoints": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Visual, tactile, or other indicators of success"
+            },
+            "warnings": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Specific warnings for this step"
+            },
+            "tips": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Optional tips for better results"
+            }
+          }
+        }
+      },
+      "troubleshooting": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["problem", "cause", "solution"],
+          "properties": {
+            "problem": {
+              "type": "string",
+              "description": "Description of the problem"
+            },
+            "cause": {
+              "type": "string",
+              "description": "Likely cause of the problem"
+            },
+            "solution": {
+              "type": "string",
+              "description": "How to fix or prevent the problem"
+            }
+          }
+        }
+      },
+      "variations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "description": { "type": "string" },
+            "modifications": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "description": "Alternative versions of this procedure"
+      },
+      "references": {
+        "$ref": "common-definitions.schema.json#/definitions/references"
+      },
+      "related": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "IDs of related procedures or glossary terms"
+      }
+    }
+  }
+}

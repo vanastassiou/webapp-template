@@ -1,0 +1,252 @@
+{
+  "red": {
+    "name": "Red",
+    "type": "primary",
+    "description": "Primary red color, warm and vibrant.",
+    "details": {
+      "properties": {
+        "hue": 0,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 80,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Primary color",
+        "url": "https://en.wikipedia.org/wiki/Primary_color"
+      }
+    ]
+  },
+  "yellow": {
+    "name": "Yellow",
+    "type": "primary",
+    "description": "Primary yellow color, bright and warm.",
+    "details": {
+      "properties": {
+        "hue": 60,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 80,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Primary color",
+        "url": "https://en.wikipedia.org/wiki/Primary_color"
+      }
+    ]
+  },
+  "blue": {
+    "name": "Blue",
+    "type": "primary",
+    "description": "Primary blue color, cool and calming.",
+    "details": {
+      "properties": {
+        "hue": 240,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 80,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Primary color",
+        "url": "https://en.wikipedia.org/wiki/Primary_color"
+      }
+    ]
+  },
+  "orange": {
+    "name": "Orange",
+    "type": "secondary",
+    "description": "Secondary orange color, created by mixing red and yellow.",
+    "details": {
+      "properties": {
+        "hue": 30,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 70,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Secondary color",
+        "url": "https://en.wikipedia.org/wiki/Secondary_color"
+      }
+    ]
+  },
+  "green": {
+    "name": "Green",
+    "type": "secondary",
+    "description": "Secondary green color, created by mixing yellow and blue.",
+    "details": {
+      "properties": {
+        "hue": 120,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 70,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Secondary color",
+        "url": "https://en.wikipedia.org/wiki/Secondary_color"
+      }
+    ]
+  },
+  "purple": {
+    "name": "Purple",
+    "type": "secondary",
+    "description": "Secondary purple color, created by mixing red and blue.",
+    "details": {
+      "properties": {
+        "hue": 280,
+        "saturation": 100,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 70,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Secondary color",
+        "url": "https://en.wikipedia.org/wiki/Secondary_color"
+      }
+    ]
+  },
+  "white": {
+    "name": "White",
+    "type": "neutral",
+    "description": "Lightening agent, increases brightness and reduces saturation.",
+    "details": {
+      "properties": {
+        "hue": 0,
+        "saturation": 0,
+        "brightness": 100,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 50,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Tints and shades",
+        "url": "https://en.wikipedia.org/wiki/Tints_and_shades"
+      }
+    ]
+  },
+  "black": {
+    "name": "Black",
+    "type": "neutral",
+    "description": "Darkening agent, decreases brightness and can reduce saturation.",
+    "details": {
+      "properties": {
+        "hue": 0,
+        "saturation": 0,
+        "brightness": 0,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 1,
+        "max": 30,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Tints and shades",
+        "url": "https://en.wikipedia.org/wiki/Tints_and_shades"
+      }
+    ]
+  },
+  "gray": {
+    "name": "Gray",
+    "type": "neutral",
+    "description": "Neutral gray, reduces saturation without extreme brightness changes.",
+    "details": {
+      "properties": {
+        "hue": 0,
+        "saturation": 0,
+        "brightness": 50,
+        "opacity": 100
+      },
+      "usage": {
+        "min": 5,
+        "max": 40,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Grey",
+        "url": "https://en.wikipedia.org/wiki/Grey"
+      }
+    ]
+  },
+  "transparent-medium": {
+    "name": "Transparent Medium",
+    "type": "modifier",
+    "description": "Reduces opacity without affecting color properties.",
+    "details": {
+      "properties": {
+        "hue": 0,
+        "saturation": 0,
+        "brightness": 50,
+        "opacity": 0
+      },
+      "usage": {
+        "min": 5,
+        "max": 50,
+        "basis": "total-mix"
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Transparency (graphic)",
+        "url": "https://en.wikipedia.org/wiki/Transparency_(graphic)"
+      }
+    ]
+  }
+}

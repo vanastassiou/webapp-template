@@ -1,0 +1,135 @@
+{
+  "hue": {
+    "name": "Hue",
+    "type": "property",
+    "description": "The pure color position on the color wheel, measured in degrees (0-360).",
+    "details": "Hue represents the dominant wavelength of a color. Red is at 0°, yellow at 60°, green at 120°, cyan at 180°, blue at 240°, and magenta at 300°. The scale wraps around, so 360° is the same as 0°.",
+    "domain": ["calculator", "knowledge"],
+    "ranges": {
+      "min": 0,
+      "max": 360
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Hue",
+        "url": "https://en.wikipedia.org/wiki/Hue"
+      }
+    ],
+    "related": ["saturation", "brightness"]
+  },
+  "saturation": {
+    "name": "Saturation",
+    "type": "property",
+    "description": "The intensity or purity of a color, from gray (0%) to fully vivid (100%).",
+    "details": "Saturation measures how much of a pure hue is present in a color. Low saturation colors appear washed out or grayish, while high saturation colors are vivid and intense. Adding white, black, or gray to a color reduces its saturation.",
+    "domain": ["calculator", "knowledge"],
+    "ranges": {
+      "min": 0,
+      "max": 100,
+      "ideal": {
+        "min": 40,
+        "max": 80
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Colorfulness",
+        "url": "https://en.wikipedia.org/wiki/Colorfulness"
+      }
+    ],
+    "related": ["hue", "brightness"]
+  },
+  "brightness": {
+    "name": "Brightness",
+    "type": "property",
+    "description": "The lightness or darkness of a color, from black (0%) to white (100%).",
+    "details": "Brightness (also called value or lightness) represents how light or dark a color appears. Adding white increases brightness (creating a tint), while adding black decreases it (creating a shade).",
+    "domain": ["calculator", "knowledge"],
+    "ranges": {
+      "min": 0,
+      "max": 100,
+      "ideal": {
+        "min": 30,
+        "max": 70
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Lightness",
+        "url": "https://en.wikipedia.org/wiki/Lightness"
+      }
+    ],
+    "related": ["hue", "saturation"]
+  },
+  "opacity": {
+    "name": "Opacity",
+    "type": "property",
+    "description": "The transparency level, from fully transparent (0%) to fully opaque (100%).",
+    "details": "Opacity determines how much light passes through a color. Fully opaque colors completely cover what's beneath them, while transparent colors allow underlying colors to show through.",
+    "domain": ["calculator", "knowledge"],
+    "ranges": {
+      "min": 0,
+      "max": 100,
+      "ideal": {
+        "min": 80,
+        "max": 100
+      }
+    },
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Opacity (optics)",
+        "url": "https://en.wikipedia.org/wiki/Opacity_(optics)"
+      }
+    ],
+    "related": ["transparency"]
+  },
+  "primary-color": {
+    "name": "Primary Color",
+    "type": "concept",
+    "description": "One of three colors that cannot be created by mixing other colors.",
+    "details": "In traditional color theory, the primary colors are red, yellow, and blue. These colors can be mixed together to create all other colors. In additive color (light), the primaries are red, green, and blue (RGB).",
+    "domain": ["knowledge"],
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Primary color",
+        "url": "https://en.wikipedia.org/wiki/Primary_color"
+      }
+    ],
+    "related": ["secondary-color", "complementary-color"]
+  },
+  "secondary-color": {
+    "name": "Secondary Color",
+    "type": "concept",
+    "description": "A color created by mixing two primary colors.",
+    "details": "Secondary colors are orange (red + yellow), green (yellow + blue), and purple (blue + red). They sit between the primaries on the color wheel.",
+    "domain": ["knowledge"],
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Secondary color",
+        "url": "https://en.wikipedia.org/wiki/Secondary_color"
+      }
+    ],
+    "related": ["primary-color", "tertiary-color"]
+  },
+  "complementary-color": {
+    "name": "Complementary Color",
+    "type": "concept",
+    "description": "Colors that are opposite each other on the color wheel.",
+    "details": "Complementary colors create strong contrast when placed next to each other, but when mixed together they produce gray or brown. Examples: red and green, blue and orange, yellow and purple.",
+    "domain": ["knowledge"],
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Complementary colors",
+        "url": "https://en.wikipedia.org/wiki/Complementary_colors"
+      }
+    ],
+    "related": ["primary-color", "color-harmony"]
+  }
+}

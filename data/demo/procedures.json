@@ -1,0 +1,103 @@
+{
+  "basic-color-mixing": {
+    "name": "Basic Color Mixing",
+    "category": "processing",
+    "summary": "How to mix colors smoothly and evenly for consistent results.",
+    "difficulty": "beginner",
+    "timeEstimate": "5-10 min",
+    "domain": ["craft"],
+    "equipment": [
+      "Mixing palette or plate",
+      "Palette knife or mixing stick",
+      "Clean cloth or paper towels"
+    ],
+    "safetyNotes": [
+      "Work in a well-ventilated area if using solvent-based paints",
+      "Avoid skin contact with certain pigments"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "action": "Prepare your workspace",
+        "details": "Set up your palette on a clean, stable surface. Have all your colors ready and accessible. Keep paper towels nearby for cleaning.",
+        "checkpoints": [
+          "Palette is clean and dry",
+          "All needed colors are dispensed"
+        ]
+      },
+      {
+        "step": 2,
+        "action": "Start with the lighter color",
+        "details": "Always add the darker color to the lighter one, not the other way around. This gives you more control over the final result since dark colors are very powerful.",
+        "tips": [
+          "Squeeze out more of the lighter color than you think you need",
+          "You can always add more dark, but can't remove it"
+        ]
+      },
+      {
+        "step": 3,
+        "action": "Add small amounts of the darker color",
+        "details": "Add a tiny amount of the darker color to the lighter one. Start with less than you think you need - you can always add more.",
+        "checkpoints": [
+          "Added a small dollop of dark color",
+          "Kept the addition small and controlled"
+        ]
+      },
+      {
+        "step": 4,
+        "action": "Mix thoroughly",
+        "details": "Use your palette knife to fold and spread the colors together. Work from the edges toward the center, then spread out again. Continue until no streaks are visible.",
+        "timing": {
+          "duration": "30-60 seconds"
+        },
+        "checkpoints": [
+          "No visible streaks or unmixed spots",
+          "Color appears uniform throughout"
+        ]
+      },
+      {
+        "step": 5,
+        "action": "Check the color",
+        "details": "Apply a small test swatch to see the true color. Wet paint often looks different when dry. Compare to your target color.",
+        "tips": [
+          "Check color in the lighting where it will be used",
+          "Let test swatch dry to see final color"
+        ]
+      },
+      {
+        "step": 6,
+        "action": "Adjust as needed",
+        "details": "If the color isn't right, add more of whichever component is needed. Add small amounts and mix thoroughly each time.",
+        "tips": [
+          "Too dark? Add more of the lighter color",
+          "Too bright? Add a touch of the complement or gray",
+          "Too dull? Add more of the pure hue"
+        ]
+      }
+    ],
+    "troubleshooting": [
+      {
+        "problem": "Color is muddy or brownish",
+        "cause": "Mixing complementary colors or too many colors together",
+        "solution": "Start fresh with fewer colors. Limit your mix to 2-3 colors maximum."
+      },
+      {
+        "problem": "Color is too intense/bright",
+        "cause": "Using colors straight from the tube without neutralizing",
+        "solution": "Add a small amount of gray or the complementary color to tone it down."
+      },
+      {
+        "problem": "Streaky or uneven color",
+        "cause": "Insufficient mixing time",
+        "solution": "Continue mixing longer, ensuring you reach all edges of the paint pile."
+      }
+    ],
+    "references": [
+      {
+        "sourceId": "wikipedia",
+        "section": "Color mixing",
+        "url": "https://en.wikipedia.org/wiki/Color_mixing"
+      }
+    ]
+  }
+}

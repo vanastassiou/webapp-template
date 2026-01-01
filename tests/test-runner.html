@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Template - Unit Tests</title>
+    <style>
+        :root {
+            --color-pass: #4caf50;
+            --color-fail: #f44336;
+            --color-bg: #1a1a2e;
+            --color-surface: #16213e;
+            --color-text: #e8e8e8;
+            --color-text-muted: #a0a0a0;
+            --color-border: #2a3a5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--color-border);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button.primary {
+            background: #3498db;
+            border-color: #3498db;
+        }
+
+        button.primary:hover {
+            background: #2980b9;
+        }
+
+        #results {
+            background: var(--color-surface);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--color-text-muted);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-top-color: var(--color-text);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Test Results Styling */
+        .test-summary {
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .test-summary.success {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--color-pass);
+        }
+
+        .test-summary.failure {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid var(--color-fail);
+        }
+
+        .test-summary h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .test-summary.success h2 {
+            color: var(--color-pass);
+        }
+
+        .test-summary.failure h2 {
+            color: var(--color-fail);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stats span {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .stats .passed {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--color-pass);
+        }
+
+        .stats .failed {
+            background: rgba(244, 67, 54, 0.2);
+            color: var(--color-fail);
+        }
+
+        .stats .total {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stats .duration {
+            color: var(--color-text-muted);
+        }
+
+        .test-errors {
+            margin-bottom: 1.5rem;
+        }
+
+        .test-errors h3 {
+            color: var(--color-fail);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .error-item {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .error-location {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-fail);
+        }
+
+        .error-message {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-stack {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.75rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .suite-list h3 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--color-text-muted);
+        }
+
+        .suite-item {
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .suite-item.has-failures {
+            border-color: rgba(244, 67, 54, 0.5);
+        }
+
+        .suite-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+        }
+
+        .suite-name {
+            font-weight: 500;
+        }
+
+        .suite-stats {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        .test-list {
+            list-style: none;
+            padding: 0.5rem 0;
+        }
+
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .test-item.passed {
+            color: var(--color-pass);
+        }
+
+        .test-item.failed {
+            color: var(--color-fail);
+        }
+
+        .test-status {
+            width: 1.5rem;
+            font-weight: bold;
+        }
+
+        .test-name {
+            color: var(--color-text);
+        }
+
+        .test-item.failed .test-name {
+            color: var(--color-fail);
+        }
+
+        /* Console hint */
+        .console-hint {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        .console-hint code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+    </style>
+    <!-- Load Ajv for validation tests -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.12.0/ajv7.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Recipe Template - Unit Tests</h1>
+            <p class="subtitle">Browser-based test runner for vanilla JavaScript modules</p>
+        </header>
+
+        <div class="controls">
+            <button id="run-btn" class="primary">Run All Tests</button>
+            <button id="clear-btn">Clear Results</button>
+        </div>
+
+        <div id="results">
+            <p style="text-align: center; color: var(--color-text-muted); padding: 2rem;">
+                Click "Run All Tests" to start testing
+            </p>
+        </div>
+
+        <div class="console-hint">
+            <strong>Tip:</strong> Open your browser's Developer Console (<code>F12</code>) to see detailed test output with colors and stack traces.
+        </div>
+    </div>
+
+    <script type="module">
+        import { runTests, clearTests, renderResults, getResults } from './test-utils.js';
+
+        // Import all test files
+        // Each test file will register its suites when imported
+        const testModules = [
+            './unit/references.test.js',
+            './unit/domainRegistry.test.js',
+            './unit/state.test.js',
+            './unit/calculator.test.js',
+            './unit/optimizer.test.js',
+            './unit/validation.test.js',
+            './unit/persistence.test.js',
+            './unit/demo-calculator.test.js'
+        ];
+
+        const runBtn = document.getElementById('run-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const resultsContainer = document.getElementById('results');
+
+        let testsLoaded = false;
+
+        async function loadTests() {
+            if (testsLoaded) return;
+
+            resultsContainer.innerHTML = '<p class="loading">Loading test modules</p>';
+
+            try {
+                // Load all test modules in parallel
+                await Promise.all(testModules.map(async (path) => {
+                    try {
+                        await import(path);
+                        console.log(`Loaded: ${path}`);
+                    } catch (e) {
+                        console.error(`Failed to load ${path}:`, e);
+                        throw new Error(`Failed to load ${path}: ${e.message}`);
+                    }
+                }));
+
+                testsLoaded = true;
+                console.log('All test modules loaded successfully');
+            } catch (e) {
+                resultsContainer.innerHTML = `
+                    <div class="test-summary failure">
+                        <h2>Failed to Load Tests</h2>
+                        <p>${e.message}</p>
+                        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--color-text-muted);">
+                            Check the browser console for more details.
+                        </p>
+                    </div>
+                `;
+                throw e;
+            }
+        }
+
+        async function executeTests() {
+            runBtn.disabled = true;
+            resultsContainer.innerHTML = '<p class="loading">Running tests</p>';
+
+            try {
+                // Clear previous results and reload tests fresh
+                clearTests();
+                testsLoaded = false;
+                await loadTests();
+
+                // Run all tests
+                const results = await runTests();
+
+                // Render results to DOM
+                renderResults(resultsContainer, results);
+            } catch (e) {
+                console.error('Test execution failed:', e);
+                resultsContainer.innerHTML = `
+                    <div class="test-summary failure">
+                        <h2>Test Execution Failed</h2>
+                        <p>${e.message}</p>
+                    </div>
+                `;
+            } finally {
+                runBtn.disabled = false;
+            }
+        }
+
+        runBtn.addEventListener('click', executeTests);
+
+        clearBtn.addEventListener('click', () => {
+            clearTests();
+            testsLoaded = false;
+            resultsContainer.innerHTML = `
+                <p style="text-align: center; color: var(--color-text-muted); padding: 2rem;">
+                    Click "Run All Tests" to start testing
+                </p>
+            `;
+        });
+
+        // Run tests automatically on load if URL has ?autorun
+        if (window.location.search.includes('autorun')) {
+            executeTests();
+        }
+    </script>
+</body>
+</html>
