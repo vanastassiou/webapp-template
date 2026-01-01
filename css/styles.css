@@ -739,3 +739,32 @@ body.panel-open {
     overflow-x: auto;
     text-align: left;
 }
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.app-footer {
+    margin-top: var(--space-2xl);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.footer-nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: color 0.15s ease;
+}
+
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
