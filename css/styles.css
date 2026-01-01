@@ -1,81 +1,190 @@
 /**
- * Recipe Template - Base Styles
- * Domain-agnostic styling for the recipe calculator
+ * Recipe Template - Modern Styles
+ *
+ * Domain-agnostic styling for recipe calculators
+ * Features:
+ * - Auto dark mode (prefers-color-scheme)
+ * - CSS nesting
+ * - Container queries
+ * - Glassmorphism effects
+ * - Fluid typography
+ * - Microinteractions
  */
 
 /* ============================================
-   CSS Variables / Design Tokens
+   1. Design Tokens & Theme
    ============================================ */
 
 :root {
-    /* Colors */
-    --color-primary: #2563eb;
-    --color-primary-dark: #1d4ed8;
-    --color-secondary: #64748b;
-    --color-success: #22c55e;
-    --color-warning: #f59e0b;
-    --color-error: #ef4444;
-    --color-info: #3b82f6;
+    /* Color Palette - Raw Values */
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
 
-    /* Neutrals */
-    --color-bg: #ffffff;
-    --color-bg-alt: #f8fafc;
-    --color-bg-hover: #f1f5f9;
-    --color-border: #e2e8f0;
-    --color-border-strong: #cbd5e1;
-    --color-text: #1e293b;
-    --color-text-muted: #64748b;
-    --color-text-light: #94a3b8;
+    --slate-0: #ffffff;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    --slate-950: #020617;
 
-    /* Spacing */
-    --space-xs: 0.25rem;
+    /* Status Colors */
+    --status-success: #22c55e;
+    --status-warning: #f59e0b;
+    --status-error: #ef4444;
+    --status-info: #3b82f6;
+
+    /* Typography - Fluid Scaling */
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+
+    --font-size-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
+    --font-size-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+    --font-size-base: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+    --font-size-lg: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-xl: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+    --font-size-2xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+    --font-size-3xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);
+
+    /* Spacing Scale */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.375rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
     --space-lg: 1.5rem;
     --space-xl: 2rem;
     --space-2xl: 3rem;
+    --space-3xl: 4rem;
 
-    /* Typography */
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
-    --font-size-sm: 0.875rem;
-    --font-size-base: 1rem;
-    --font-size-lg: 1.125rem;
-    --font-size-xl: 1.25rem;
-    --font-size-2xl: 1.5rem;
-
-    /* Borders */
-    --radius-sm: 0.25rem;
-    --radius-md: 0.375rem;
-    --radius-lg: 0.5rem;
-    --radius-xl: 0.75rem;
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-full: 9999px;
 
     /* Transitions */
     --transition-fast: 150ms ease;
     --transition-base: 200ms ease;
+    --transition-slow: 300ms ease;
+    --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* === Light Theme (Default) === */
+
+    /* Surfaces */
+    --color-bg: var(--slate-0);
+    --color-bg-alt: var(--slate-50);
+    --color-bg-hover: var(--slate-100);
+    --color-surface: var(--slate-0);
+    --color-surface-raised: var(--slate-0);
+    --color-surface-overlay: rgba(255, 255, 255, 0.85);
+
+    /* Borders */
+    --color-border: var(--slate-200);
+    --color-border-strong: var(--slate-300);
+    --color-border-focus: var(--blue-500);
+
+    /* Text */
+    --color-text: var(--slate-800);
+    --color-text-muted: var(--slate-500);
+    --color-text-light: var(--slate-400);
+    --color-text-inverse: var(--slate-0);
+
+    /* Brand */
+    --color-primary: var(--blue-600);
+    --color-primary-light: var(--blue-500);
+    --color-primary-dark: var(--blue-700);
+    --color-primary-bg: var(--blue-50);
+    --color-secondary: var(--slate-500);
+
+    /* Status */
+    --color-success: var(--status-success);
+    --color-success-bg: rgba(34, 197, 94, 0.1);
+    --color-warning: var(--status-warning);
+    --color-warning-bg: rgba(245, 158, 11, 0.1);
+    --color-error: var(--status-error);
+    --color-error-bg: rgba(239, 68, 68, 0.1);
+    --color-info: var(--status-info);
+    --color-info-bg: rgba(59, 130, 246, 0.1);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.06), 0 16px 32px rgba(0, 0, 0, 0.1);
+
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-blur: blur(12px);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+
+    color-scheme: light;
 }
 
-/* Dark mode support */
+/* === Dark Theme === */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-bg: #0f172a;
-        --color-bg-alt: #1e293b;
-        --color-bg-hover: #334155;
-        --color-border: #334155;
-        --color-border-strong: #475569;
-        --color-text: #f1f5f9;
-        --color-text-muted: #94a3b8;
-        --color-text-light: #64748b;
+        /* Surfaces */
+        --color-bg: var(--slate-900);
+        --color-bg-alt: var(--slate-800);
+        --color-bg-hover: var(--slate-700);
+        --color-surface: var(--slate-800);
+        --color-surface-raised: var(--slate-700);
+        --color-surface-overlay: rgba(15, 23, 42, 0.9);
+
+        /* Borders */
+        --color-border: var(--slate-700);
+        --color-border-strong: var(--slate-600);
+        --color-border-focus: var(--blue-400);
+
+        /* Text */
+        --color-text: var(--slate-100);
+        --color-text-muted: var(--slate-400);
+        --color-text-light: var(--slate-500);
+        --color-text-inverse: var(--slate-900);
+
+        /* Brand (adjusted for dark) */
+        --color-primary: var(--blue-400);
+        --color-primary-light: var(--blue-300);
+        --color-primary-dark: var(--blue-500);
+        --color-primary-bg: rgba(59, 130, 246, 0.15);
+
+        /* Status (adjusted backgrounds) */
+        --color-success-bg: rgba(34, 197, 94, 0.2);
+        --color-warning-bg: rgba(245, 158, 11, 0.2);
+        --color-error-bg: rgba(239, 68, 68, 0.2);
+        --color-info-bg: rgba(59, 130, 246, 0.2);
+
+        /* Shadows (more subtle in dark) */
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+        --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+        /* Glass Effects (dark) */
+        --glass-bg: rgba(30, 41, 59, 0.75);
+        --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+
+        color-scheme: dark;
     }
 }
 
 /* ============================================
-   Base Styles
+   2. Base Styles
    ============================================ */
 
 *,
@@ -87,6 +196,8 @@
 html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -96,6 +207,7 @@ body {
     line-height: 1.5;
     color: var(--color-text);
     background-color: var(--color-bg);
+    transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -115,35 +227,38 @@ p {
 a {
     color: var(--color-primary);
     text-decoration: none;
-}
+    transition: color var(--transition-fast);
 
-a:hover {
-    text-decoration: underline;
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 /* ============================================
-   Layout
+   3. Layout
    ============================================ */
 
 .app-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: var(--space-lg);
+    container-type: inline-size;
+    container-name: app;
 }
 
 .app-header {
     margin-bottom: var(--space-xl);
     padding-bottom: var(--space-lg);
     border-bottom: 1px solid var(--color-border);
-}
 
-.app-header h1 {
-    margin-bottom: var(--space-xs);
-}
+    & h1 {
+        margin-bottom: var(--space-xs);
+    }
 
-.app-header p {
-    color: var(--color-text-muted);
-    margin: 0;
+    & p {
+        color: var(--color-text-muted);
+        margin: 0;
+    }
 }
 
 .main-grid {
@@ -152,17 +267,24 @@ a:hover {
     gap: var(--space-xl);
 }
 
-@media (max-width: 768px) {
+@container app (max-width: 768px) {
     .main-grid {
         grid-template-columns: 1fr;
     }
 }
 
 .section {
-    background: var(--color-bg-alt);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     padding: var(--space-lg);
+    transition:
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+
+    &:hover {
+        box-shadow: var(--shadow-sm);
+    }
 }
 
 .section-header {
@@ -170,24 +292,35 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--space-md);
-}
 
-.section-header h2 {
-    margin: 0;
+    & h2 {
+        margin: 0;
+    }
 }
 
 /* ============================================
-   Forms & Inputs
+   4. Forms & Inputs
    ============================================ */
 
 .form-group {
     margin-bottom: var(--space-md);
+
+    &:has(input:invalid:not(:placeholder-shown)) {
+        & label {
+            color: var(--color-error);
+        }
+
+        & input {
+            border-color: var(--color-error);
+        }
+    }
 }
 
 label {
     display: block;
     margin-bottom: var(--space-xs);
     font-weight: 500;
+    font-size: var(--font-size-sm);
     color: var(--color-text);
 }
 
@@ -202,21 +335,30 @@ textarea {
     border-radius: var(--radius-md);
     background: var(--color-bg);
     color: var(--color-text);
-    transition: border-color var(--transition-fast);
-}
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
+    &::placeholder {
+        color: var(--color-text-light);
+    }
 
-input:disabled {
-    background: var(--color-bg-alt);
-    color: var(--color-text-muted);
-    cursor: not-allowed;
+    &:hover:not(:disabled):not(:focus) {
+        border-color: var(--color-border-strong);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--color-border-focus);
+        box-shadow: 0 0 0 3px var(--color-primary-bg);
+    }
+
+    &:disabled {
+        background: var(--color-bg-alt);
+        color: var(--color-text-muted);
+        cursor: not-allowed;
+    }
 }
 
 input[type="number"] {
@@ -229,49 +371,81 @@ select {
 }
 
 /* ============================================
-   Buttons
+   5. Buttons
    ============================================ */
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
     font-family: inherit;
     font-size: var(--font-size-sm);
     font-weight: 500;
-    border: none;
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    white-space: nowrap;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+
+    &:focus-visible {
+        outline: 2px solid var(--color-border-focus);
+        outline-offset: 2px;
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 }
 
 .btn-primary {
     background: var(--color-primary);
-    color: white;
-}
+    color: var(--color-text-inverse);
 
-.btn-primary:hover {
-    background: var(--color-primary-dark);
+    &:hover:not(:disabled) {
+        background: var(--color-primary-dark);
+        box-shadow: var(--shadow-md);
+    }
 }
 
 .btn-secondary {
     background: var(--color-bg);
     color: var(--color-text);
-    border: 1px solid var(--color-border);
+    border-color: var(--color-border);
+
+    &:hover:not(:disabled) {
+        background: var(--color-bg-hover);
+        border-color: var(--color-border-strong);
+    }
 }
 
-.btn-secondary:hover {
-    background: var(--color-bg-hover);
+.btn-ghost {
+    background: transparent;
+    color: var(--color-primary);
+
+    &:hover:not(:disabled) {
+        background: var(--color-primary-bg);
+    }
 }
 
 .btn-danger {
     background: var(--color-error);
-    color: white;
-}
+    color: var(--color-text-inverse);
 
-.btn-danger:hover {
-    background: #dc2626;
+    &:hover:not(:disabled) {
+        background: #dc2626;
+        box-shadow: var(--shadow-md);
+    }
 }
 
 .btn-sm {
@@ -280,7 +454,7 @@ select {
 }
 
 /* ============================================
-   Item Rows (Recipe Materials)
+   6. Item Rows (Recipe Materials)
    ============================================ */
 
 .item-row {
@@ -290,17 +464,22 @@ select {
     padding: var(--space-sm) var(--space-md);
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     margin-bottom: var(--space-sm);
-    transition: all var(--transition-fast);
-}
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
 
-.item-row:hover {
-    border-color: var(--color-border-strong);
-}
+    &:hover {
+        border-color: var(--color-border-strong);
+        box-shadow: var(--shadow-sm);
+    }
 
-.item-row.locked {
-    background: var(--color-bg-hover);
+    &.locked {
+        background: var(--color-bg-hover);
+        border-left: 3px solid var(--color-primary);
+    }
 }
 
 .item-name {
@@ -317,18 +496,19 @@ select {
     font: inherit;
     color: var(--color-primary);
     cursor: pointer;
-}
+    transition: color var(--transition-fast);
 
-.item-name-btn:hover {
-    text-decoration: underline;
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 .item-type-badge {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
     color: var(--color-text-muted);
-    padding: 2px 6px;
+    padding: 2px 8px;
     background: var(--color-bg-alt);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-full);
 }
 
 .item-value {
@@ -350,6 +530,13 @@ select {
 .item-actions {
     display: flex;
     gap: var(--space-xs);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.item-row:hover .item-actions,
+.item-row:focus-within .item-actions {
+    opacity: 1;
 }
 
 .item-action-btn {
@@ -362,23 +549,26 @@ select {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all var(--transition-fast);
-}
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
 
-.item-action-btn:hover {
-    background: var(--color-bg-hover);
+    &:hover {
+        background: var(--color-bg-hover);
+    }
 }
 
 .lock-btn.active {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-text-inverse);
 }
 
 .remove-btn:hover {
     background: var(--color-error);
     border-color: var(--color-error);
-    color: white;
+    color: var(--color-text-inverse);
 }
 
 .empty-message {
@@ -388,7 +578,7 @@ select {
 }
 
 /* ============================================
-   Property Bars
+   7. Property Bars
    ============================================ */
 
 .property-summary {
@@ -420,6 +610,11 @@ select {
     padding: 0;
     color: var(--color-primary);
     cursor: pointer;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 .property-value {
@@ -452,7 +647,7 @@ select {
 .property-ideal {
     position: absolute;
     height: 100%;
-    background: rgba(34, 197, 94, 0.3);
+    background: var(--color-success-bg);
     border-radius: var(--radius-sm);
 }
 
@@ -460,11 +655,16 @@ select {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    border: 2px solid white;
+    border: 2px solid var(--color-bg);
     box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast);
+
+    &:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
 }
 
 .marker-low { background: var(--color-warning); }
@@ -475,7 +675,7 @@ select {
 .property-range-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     color: var(--color-text-light);
     margin-top: 2px;
 }
@@ -486,7 +686,7 @@ select {
 .property-ideal .property-value { color: var(--color-success); }
 
 /* ============================================
-   Toast Notifications
+   8. Toast Notifications
    ============================================ */
 
 .toast-container {
@@ -494,30 +694,39 @@ select {
     bottom: var(--space-lg);
     right: var(--space-lg);
     z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-sm);
 }
 
 .toast {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-md);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
+    min-width: 280px;
+    max-width: 400px;
+    transform: translateX(100%);
     opacity: 0;
-    transform: translateY(10px);
-    transition: all var(--transition-base);
+    transition:
+        transform var(--transition-spring),
+        opacity var(--transition-base);
 }
 
 .toast-visible {
+    transform: translateX(0);
     opacity: 1;
-    transform: translateY(0);
 }
 
 .toast-hiding {
+    transform: translateX(100%);
     opacity: 0;
-    transform: translateY(-10px);
 }
 
 .toast-icon {
@@ -531,11 +740,22 @@ select {
 .toast-action {
     padding: var(--space-xs) var(--space-sm);
     background: var(--color-primary);
-    color: white;
+    color: var(--color-text-inverse);
     border: none;
     border-radius: var(--radius-sm);
     cursor: pointer;
     font-size: var(--font-size-sm);
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+
+    &:hover {
+        background: var(--color-primary-dark);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
 }
 
 .toast-close {
@@ -544,17 +764,25 @@ select {
     font-size: 1.25rem;
     color: var(--color-text-muted);
     cursor: pointer;
-    padding: 0;
-    line-height: 1;
+    padding: var(--space-xs);
+    border-radius: var(--radius-sm);
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-text);
+        background: var(--color-bg-hover);
+    }
 }
 
-.toast-success { border-left: 3px solid var(--color-success); }
-.toast-warning { border-left: 3px solid var(--color-warning); }
-.toast-error { border-left: 3px solid var(--color-error); }
-.toast-info { border-left: 3px solid var(--color-info); }
+.toast-success { border-left: 4px solid var(--color-success); }
+.toast-warning { border-left: 4px solid var(--color-warning); }
+.toast-error { border-left: 4px solid var(--color-error); }
+.toast-info { border-left: 4px solid var(--color-info); }
 
 /* ============================================
-   Info Panel
+   9. Info Panel (Slide-out)
    ============================================ */
 
 .info-panel {
@@ -563,16 +791,18 @@ select {
     right: -400px;
     width: 400px;
     height: 100vh;
-    background: var(--color-bg);
-    border-left: 1px solid var(--color-border);
-    box-shadow: var(--shadow-lg);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: var(--glass-border);
+    box-shadow: var(--shadow-xl);
     z-index: 100;
     transition: right var(--transition-base);
     overflow-y: auto;
-}
 
-.info-panel.open {
-    right: 0;
+    &.open {
+        right: 0;
+    }
 }
 
 .info-panel-header {
@@ -581,10 +811,10 @@ select {
     align-items: center;
     padding: var(--space-md) var(--space-lg);
     border-bottom: 1px solid var(--color-border);
-}
 
-.info-panel-header h3 {
-    margin: 0;
+    & h3 {
+        margin: 0;
+    }
 }
 
 .info-panel-close {
@@ -593,6 +823,16 @@ select {
     font-size: 1.5rem;
     color: var(--color-text-muted);
     cursor: pointer;
+    padding: var(--space-xs);
+    border-radius: var(--radius-md);
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-text);
+        background: var(--color-bg-hover);
+    }
 }
 
 .info-panel-content {
@@ -603,16 +843,18 @@ select {
 .panel-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 99;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition-base);
-}
 
-.panel-overlay.visible {
-    opacity: 1;
-    pointer-events: auto;
+    &.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }
 
 body.panel-open {
@@ -620,24 +862,29 @@ body.panel-open {
 }
 
 /* ============================================
-   Final Recipe Display
+   10. Final Recipe Display
    ============================================ */
 
 .final-recipe {
-    background: var(--color-bg);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     overflow: hidden;
+    transition: box-shadow var(--transition-base);
+
+    &:hover {
+        box-shadow: var(--shadow-md);
+    }
 }
 
 .final-recipe-header {
     padding: var(--space-lg);
     background: var(--color-bg-alt);
     border-bottom: 1px solid var(--color-border);
-}
 
-.final-recipe-header h2 {
-    margin-bottom: var(--space-xs);
+    & h2 {
+        margin-bottom: var(--space-xs);
+    }
 }
 
 .recipe-summary {
@@ -647,13 +894,13 @@ body.panel-open {
 
 .recipe-warnings {
     padding: var(--space-md) var(--space-lg);
-    background: rgba(239, 68, 68, 0.1);
+    background: var(--color-error-bg);
     border-bottom: 1px solid var(--color-border);
-}
 
-.recipe-warnings .warning {
-    margin: 0;
-    color: var(--color-error);
+    & .warning {
+        margin: 0;
+        color: var(--color-error);
+    }
 }
 
 .recipe-materials,
@@ -672,19 +919,19 @@ body.panel-open {
 .materials-table {
     width: 100%;
     border-collapse: collapse;
-}
 
-.materials-table th,
-.materials-table td {
-    padding: var(--space-sm) var(--space-md);
-    text-align: left;
-    border-bottom: 1px solid var(--color-border);
-}
+    & th,
+    & td {
+        padding: var(--space-sm) var(--space-md);
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+    }
 
-.materials-table th {
-    font-weight: 500;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
+    & th {
+        font-weight: 500;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
 }
 
 .total-row {
@@ -700,18 +947,29 @@ body.panel-open {
 
 .references-list {
     padding-left: var(--space-lg);
-}
 
-.references-list li {
-    margin-bottom: var(--space-sm);
+    & li {
+        margin-bottom: var(--space-sm);
+    }
 }
 
 /* ============================================
-   Utilities
+   11. Utilities
    ============================================ */
 
 .hidden {
     display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
 }
 
 .warning {
@@ -730,18 +988,18 @@ body.panel-open {
 .error-container {
     text-align: center;
     padding: var(--space-2xl);
-}
 
-.error-container pre {
-    background: var(--color-bg-alt);
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
-    overflow-x: auto;
-    text-align: left;
+    & pre {
+        background: var(--color-bg-alt);
+        padding: var(--space-md);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        text-align: left;
+    }
 }
 
 /* ============================================
-   Footer
+   12. Footer
    ============================================ */
 
 .app-footer {
@@ -756,15 +1014,118 @@ body.panel-open {
     justify-content: center;
     gap: var(--space-lg);
     flex-wrap: wrap;
+
+    & a {
+        color: var(--color-text-muted);
+        text-decoration: none;
+        font-size: var(--font-size-sm);
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--color-primary);
+        }
+    }
 }
 
-.footer-nav a {
-    color: var(--color-text-muted);
+/* ============================================
+   13. Responsive
+   ============================================ */
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: var(--space-md);
+    }
+
+    .toast-container {
+        left: var(--space-sm);
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+
+    .info-panel {
+        width: 100%;
+        right: -100%;
+    }
+
+    .item-actions {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .item-row {
+        flex-wrap: wrap;
+    }
+
+    .item-name {
+        flex-basis: 100%;
+        margin-bottom: var(--space-sm);
+    }
+
+    .item-actions {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   14. Accessibility
+   ============================================ */
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-md);
+    z-index: 9999;
     text-decoration: none;
-    font-size: var(--font-size-sm);
-    transition: color 0.15s ease;
+
+    &:focus {
+        top: var(--space-md);
+    }
 }
 
-.footer-nav a:hover {
-    color: var(--color-primary);
+/* Focus Visible */
+:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast */
+@media (prefers-contrast: high) {
+    :root {
+        --color-border: var(--slate-600);
+        --color-border-strong: var(--slate-500);
+    }
+
+    .btn,
+    .section,
+    .item-row,
+    .final-recipe {
+        border-width: 2px;
+    }
 }
