@@ -53,6 +53,7 @@ The template includes a working **Color Mixing** demo that demonstrates all feat
 - [Adding Materials](./docs/guides/adding-materials.md) - Add ingredients/items
 - [State Management](./docs/guides/state-management.md) - Working with reactive state
 - [UI Components](./docs/guides/ui-components.md) - Building interface components
+- [Testing](./docs/guides/testing.md) - Writing and running tests
 
 ## Project Structure
 
